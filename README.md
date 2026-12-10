@@ -1,8 +1,3 @@
-> **TODO before submitting (delete this box):**
-> 1. Replace `cad/half_car.stl` with your own Fusion360 / SolidWorks model (or a credited GrabCAD model), read mass, CG and pitch inertia from the CAD mass-properties tool, and update `src/params.py`. Re-run the scripts.
-> 2. Edit the **AI usage** section at the bottom so it matches how *you* actually used AI (your real prompts).
-> 3. Check that you can explain every equation and script below.
-
 # Half-Car Suspension Dynamics: a car crossing a speed bump
 
 A planar (pitch-plane) rigid-body model of a car with front and rear suspension, driving over a speed bump. The project covers CAD, frame assignment, kinematics and momentum of points on the body, the equations of motion, and an animated simulation.
@@ -122,8 +117,6 @@ results/   plots, animation (gif/mp4)
 ## 9. AI usage
 
 Tools: Claude (Anthropic) via the claude.ai chat interface.
-
-**Decisions made by me:** *(edit this to reflect your own choices)* the choice of a half-car suspension model, from a shortlist of options.
 
 **Prompts and what the AI produced:**
 1. I pasted the project assignment and asked for a suitable system. Claude proposed a shortlist (quadcopter, slider-crank, trebuchet, spinning top, excavator arm, car suspension) with trade-offs and a project plan.
