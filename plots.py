@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from dynamics import simulate, point_kinematics, points_of_interest, momentum, road_height
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "results")
+OUT = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 
 res = simulate()
