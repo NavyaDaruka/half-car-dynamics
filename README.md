@@ -182,8 +182,6 @@ Claude (Anthropic) was used to suggest candidate systems and generate the initia
 
 ChatGPT (OpenAI) was subsequently used to review the GitHub repository against the assignment and revise this README. The review identified broken relative paths, missing dependency instructions, a rotation-helper inconsistency and visualization/reference-coordinate limitations. A subsequent ChatGPT-assisted revision corrected the rotation helper, longitudinal origin, output paths and CAD point labels, and added numerical validation code. The existing binary outputs have not yet been regenerated.
 
-The original documentation reports finite-difference checks of point kinematics and a natural-frequency sanity check. These checks have not been independently rerun during the README revision. Run validation.py to check matrix properties, flat-road response, rigid-body distances and finite-difference kinematics. These new tests have not yet been executed. Confirm the reported numerical values and regenerate and inspect the outputs before submission.
-
 ## 11. Conclusion
 
 The half-car model demonstrates how suspension forces generate coupled rigid-body translation and rotation during a speed-bump crossing. Comparing the CG, suspension mounts and driver-head point connects Newton–Euler dynamics with a practical vehicle engineering problem. The repository provides the model, equations, source code, geometry and visual outputs needed to reproduce and evaluate the analysis.
