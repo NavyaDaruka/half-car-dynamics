@@ -72,7 +72,7 @@ $$\mathbf v_P=(v-\dot\theta r_z,\;\dot z+\dot\theta r_x)$$
 
 $$\mathbf a_P=(-\ddot\theta r_z-\dot\theta^2r_x,\;\ddot z+\ddot\theta r_x-\dot\theta^2r_z)$$
 
-These expressions include tangential and centripetal acceleration. The implemented `point_kinematics()` uses this convention directly. The separate `rot()` helper currently uses the opposite sign convention and should be corrected before reuse; the animation constructs its own nose-up matrix.
+These expressions include tangential and centripetal acceleration. The implemented `point_kinematics()` uses this convention directly. The rotation helper and animation now use the same nose-up convention. The longitudinal CG coordinate is vt + b, consistent with the rear axle at vt.
 
 ### 5.3 Suspension forces and equations of motion
 
@@ -140,24 +140,27 @@ The delayed rear-axle excitation produces coupled heave and pitch. Points away f
 Install Python 3 and the required libraries:
 
 ```bash
-python -m pip install numpy scipy matplotlib pillow
+python -m pip install -r requirements.txt
 ```
 
 From the repository root, run:
 
 ```bash
 python dynamics.py
+python validation.py
 python plots.py
 python animate.py
 python make_cad.py
 ```
 
-The current plotting and animation scripts write to a `results` directory **one level above** the repository root; `plots.py` creates it, so run it before `animate.py`. The CAD script writes its outputs in the repository root. FFmpeg is optional for MP4 export. Existing plots and animations are stored in the repository root. To standardize output locations, change the `OUT` variable in both scripts and create that directory before saving.
+The plotting, animation and CAD scripts now write outputs in the repository root. FFmpeg is optional for MP4 export. The checked-in binary outputs predate the coordinate corrections; regenerate them using the commands above before submission.
 
 ## 8. Repository contents
 
 | File | Purpose |
 |---|---|
+| [validation.py](validation.py) | Numerical verification checks |
+| [requirements.txt](requirements.txt) | Python dependencies |
 | [params.py](params.py) | Physical inputs and scenario |
 | [dynamics.py](dynamics.py) | Equations of motion, solver and point kinematics |
 | [plots.py](plots.py) | Numerical result plots |
@@ -171,15 +174,15 @@ The current plotting and animation scripts write to a `results` directory **one 
 
 ## 9. Limitations and future work
 
-The linear tire model cannot represent loss of contact, nonlinear damping or suspension travel limits. Exact point kinematics are evaluated using a small-angle dynamic model. The animation is schematic and uses a different longitudinal origin from the road-input solver; aligning the CG position with the solver's axle coordinates would improve synchronization. Future work could include CAD-derived mass properties, a true-scale animation, experimental validation and a comparison of different vehicle speeds or damping coefficients.
+The linear tire model cannot represent loss of contact, nonlinear damping or suspension travel limits. Exact point kinematics are evaluated using a small-angle dynamic model. The animation is schematic and exaggerates motion for visibility. Its source now uses the same longitudinal origin as the road-input solver. Future work could include CAD-derived mass properties, a true-scale animation, experimental validation and a comparison of different vehicle speeds or damping coefficients.
 
 ## 10. AI usage and verification
 
 Claude (Anthropic) was used to suggest candidate systems and generate the initial equations, code, CAD mesh, figures, animation and README after the half-car topic was selected. The original prompt sequence consisted of supplying the assignment and asking for a suitable system, then selecting the half-car model and requesting project development. These are summaries rather than verbatim prompt transcripts.
 
-ChatGPT (OpenAI) was subsequently used to review the GitHub repository against the assignment and revise this README. The review identified broken relative paths, missing dependency instructions, a rotation-helper inconsistency and visualization/reference-coordinate limitations. This revision fixes documentation and links only; it does not modify the Python or CAD files.
+ChatGPT (OpenAI) was subsequently used to review the GitHub repository against the assignment and revise this README. The review identified broken relative paths, missing dependency instructions, a rotation-helper inconsistency and visualization/reference-coordinate limitations. A subsequent ChatGPT-assisted revision corrected the rotation helper, longitudinal origin, output paths and CAD point labels, and added numerical validation code. The existing binary outputs have not yet been regenerated.
 
-The original documentation reports finite-difference checks of point kinematics and a natural-frequency sanity check. These checks have not been independently rerun during the README revision. Student verification should include running the scripts, confirming reported numerical values, inspecting the CAD and animation, and checking the sign conventions before submission.
+The original documentation reports finite-difference checks of point kinematics and a natural-frequency sanity check. These checks have not been independently rerun during the README revision. Run validation.py to check matrix properties, flat-road response, rigid-body distances and finite-difference kinematics. These new tests have not yet been executed. Confirm the reported numerical values and regenerate and inspect the outputs before submission.
 
 ## 11. Conclusion
 
