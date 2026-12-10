@@ -15,7 +15,7 @@ from dynamics import simulate, road_height, point_kinematics, points_of_interest
 
 EXAGGERATE = 3.0
 FPS = 30
-OUT = os.path.join(os.path.dirname(__file__), "..", "results")
+OUT = os.path.dirname(os.path.abspath(__file__))
 
 res = simulate(n=4001)
 p, sc = res["p"], res["sc"]
@@ -69,12 +69,11 @@ head_hist = []
 def update(i):
     q = res["q"][i]; t = t_full[i]
     z, th, zf, zr = q
-    x_cg = sc.v*t
+    x_cg = sc.v*t + p.b
     cam = x_cg + 1.0
     ax.set_xlim(cam-5.2, cam+5.2)
     # body
-    R = rot(k*th)                                    # rotation B->N
-    Rm = np.array([[np.cos(k*th), -np.sin(k*th)], [np.sin(k*th), np.cos(k*th)]])  # nose-up
+    Rm = rot(k*th)
     cg = np.array([x_cg, p.h_cg + k*z])
     body.set_xy(sil @ Rm.T + cg); win.set_xy(window @ Rm.T + cg)
     # wheels (centre follows road/wheel displacement)
@@ -92,7 +91,7 @@ def update(i):
         sp.set_data(xs, ys)
     # suspension: attach to body at (a,-.17)/( -b,-.17) in B, offset slightly to show spring + damper
     for off, c, sprl, dmpl, xb in ((0.0, cf, spr_f, dmp_f, p.a), (0.0, cr, spr_r, dmp_r, -p.b)):
-        top = cg + Rm @ np.array([xb, 0.38 - p.h_cg + 0.12])
+        top = cg + Rm @ np.array([xb, 0.0])
         sprl.set_data(*zigzag(top + [-0.10, 0], c + [-0.10, 0.0], amp=0.045).T)
         dmpl.set_data(*np.array([top + [0.10, 0], c + [0.10, 0]]).T)
     cg_dot.set_data([cg[0]], [cg[1]])
