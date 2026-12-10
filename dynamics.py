@@ -85,6 +85,8 @@ def simulate(p: HalfCar = HalfCar(), sc: Scenario = Scenario(), n=1501):
     t = np.linspace(0, sc.t_end, n)
     sol = solve_ivp(rhs, (0, sc.t_end), np.zeros(8), t_eval=t,
                     rtol=1e-9, atol=1e-12, method="LSODA", max_step=0.002)
+    if not sol.success:
+        raise RuntimeError(sol.message)
     q, qd = sol.y[:4].T, sol.y[4:].T
     qdd = np.array([Minv @ (np.array([0, 0,
                                       p.k_tf*road_height(sc.v*tt+p.L, sc),
@@ -98,7 +100,7 @@ def simulate(p: HalfCar = HalfCar(), sc: Scenario = Scenario(), n=1501):
 def rot(th):
     """2-D rotation of frame B relative to N (about y axis, nose-up positive)."""
     c, s = np.cos(th), np.sin(th)
-    return np.array([[c, s], [-s, c]])
+    return np.array([[c, -s], [s, c]])
 
 
 def point_kinematics(res, r_B):
@@ -124,7 +126,7 @@ def point_kinematics(res, r_B):
     rx = c*xr_ - s*zr_
     rz = s*xr_ + c*zr_
     # planar cross products, rotation rate w about the axis that takes x -> z
-    pos = np.stack([sc.v*t + rx, p.h_cg + z + rz], axis=1)
+    pos = np.stack([sc.v*t + p.b + rx, p.h_cg + z + rz], axis=1)
     vel = np.stack([sc.v - w*rz, zd + w*rx], axis=1)
     acc = np.stack([-al*rz - w*w*rx, zdd + al*rx - w*w*rz], axis=1)
     return pos, vel, acc
