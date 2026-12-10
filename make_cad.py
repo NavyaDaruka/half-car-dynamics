@@ -87,7 +87,7 @@ if __name__ == "__main__":
     pc = Poly3DCollection(TRIS, facecolor="#4a78b5", edgecolor="#1d3557", linewidths=0.15, alpha=0.30)
     ax.add_collection3d(pc)
     # mark CG, front/rear mounts, driver head
-    pts = {"G": (0, 0, zg), "F": (a, 0, 0.45), "R": (-b, 0, 0.45), "H": (0.2, 0, zg+0.55)}
+    pts = {"G": (0, 0, zg), "F": (a, 0, zg), "R": (-b, 0, zg), "H": (0.2, 0, zg+0.55)}
     for k, (x, y, z) in pts.items():
         ax.scatter([x], [y], [z], color="red", s=30, zorder=10)
         ax.text(x, y, z+0.08, k, color="red", fontsize=11, weight="bold")
