@@ -177,7 +177,7 @@ The linear tire model cannot represent loss of contact, nonlinear damping or sus
 
 Claude (Anthropic) was used to suggest candidate systems and generate the initial equations, code, CAD mesh, figures, animation and README after the half-car topic was selected. The original prompt sequence consisted of supplying the assignment and asking for a suitable system, then selecting the half-car model and requesting project development. These are summaries rather than verbatim prompt transcripts.
 
-ChatGPT (OpenAI) was subsequently used to review the GitHub repository against the assignment and revise this README. The requests included “is this good for the project?” and “make the changed in the readme file and send the file that I can upload”. The review identified broken relative paths, missing dependency instructions, a rotation-helper inconsistency and visualization/reference-coordinate limitations. This revision fixes documentation and links only; it does not modify the Python or CAD files.
+ChatGPT (OpenAI) was subsequently used to review the GitHub repository against the assignment and revise this README. The review identified broken relative paths, missing dependency instructions, a rotation-helper inconsistency and visualization/reference-coordinate limitations. This revision fixes documentation and links only; it does not modify the Python or CAD files.
 
 The original documentation reports finite-difference checks of point kinematics and a natural-frequency sanity check. These checks have not been independently rerun during the README revision. Student verification should include running the scripts, confirming reported numerical values, inspecting the CAD and animation, and checking the sign conventions before submission.
 
